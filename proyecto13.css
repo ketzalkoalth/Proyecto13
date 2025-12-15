@@ -1,0 +1,142 @@
+:root {
+    --bg-color: #f7f7f7;
+    --text-color: #333;
+    --header-bg: #000;
+    --header-text: #fff;
+    --content-bg: #fff;
+    --border-color: #ccc;
+    --radius: 10px;
+    --max-width: 600px;
+    --padding-vertical: 30px; 
+}
+
+/* Reset básico y estilos de fondo */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    
+    /* Ajustes para centrar y limitar la altura del contenido */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Alineación al centro */
+    
+    min-height: 100vh; /* Ocupa el 100% de la altura de la ventana */
+    padding: 20px; /* Padding general para pantallas muy pequeñas */
+    overflow: hidden; /* Evita el scroll del body */
+}
+
+/* Contenedor principal del FAQ */
+.faq-container {
+    width: 100%;
+    max-width: var(--max-width);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    
+    /* Límites de altura para evitar el scroll de la página */
+    max-height: calc(100vh - 40px); /* 100% de la altura de la ventana menos el padding del body */
+    overflow-y: auto; /* Permite el scroll DENTRO del contenedor si es necesario */
+    
+    padding: var(--padding-vertical) 30px; 
+    background-color: var(--content-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    
+    /* Opcional: Estilos de scrollbar más limpios (solo navegadores modernos) */
+    scrollbar-width: thin;
+    scrollbar-color: #aaa transparent;
+}
+
+.faq-container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.faq-container p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    color: #666;
+}
+
+/* Estilos del Acordeón */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre los ítems */
+}
+
+.accordion-item {
+    border: 1px solid #e0e0e0;
+    border-radius: var(--radius);
+    overflow: hidden; 
+}
+
+/* Cabecera del Acordeón (Botón) */
+.accordion-header {
+    width: 100%;
+    padding: 15px 20px;
+    text-align: left;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius);
+    transition: background-color 0.2s;
+    outline: none;
+}
+
+.accordion-header:hover {
+    background-color: #1a1a1a;
+}
+
+/* Estilo del ícono (la 'v') */
+.accordion-header .icon {
+    font-size: 1.2rem;
+    font-weight: bold;
+    transform: rotate(0deg);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Estilo cuando el acordeón está abierto (activo) */
+.accordion-item.active .accordion-header {
+    background-color: var(--header-bg);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.accordion-item.active .accordion-header .icon {
+    transform: rotate(180deg); /* Rota la 'v' al abrirse */
+}
+
+/* Contenido de la Respuesta */
+.accordion-content {
+    max-height: 0; /* Inicialmente colapsado */
+    overflow: hidden;
+    transition: max-height 0.4s ease-out; /* Transición suave */
+    background-color: var(--content-bg);
+    border-top: none;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+.accordion-content p {
+    padding: 20px;
+    margin: 0; 
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Estilo para el contenido abierto */
+.accordion-item.active .accordion-content {
+    border-top: 1px solid #e0e0e0;
+}
